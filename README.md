@@ -73,7 +73,23 @@ Perintah lain:
 
 ### Menjalankan tampilan web (frontend)
 
-[ISI: cara membuka frontend, sesuai penjelasan anggota yang membuatnya.]
+Kebutuhan: Python (untuk menjalankan server lokal sederhana).
+
+```bash
+# 1. Pasang dependensi (sekali saja)
+npm install
+
+# 2. Jalankan server lokal dari folder utama proyek
+py -m http.server 5500
+```
+
+Lalu buka alamat berikut di browser:
+
+```
+http://localhost:5500/src/index.html
+```
+
+Untuk menghentikan server, tekan `Ctrl + C` di terminal. Perintah `py` untuk Windows; di macOS atau Linux gunakan `python3 -m http.server 5500`.
 
 ## Struktur Proyek
 
