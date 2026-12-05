@@ -41,6 +41,8 @@ Program kasir CLI yang:
 - mencatat metode bayar tunai atau QRIS,
 - membuat laporan penjualan harian: jumlah transaksi, total pcs, porsi per menu, total tunai, total QRIS, dan total penjualan.
 
+Selain versi terminal, kelompok menambahkan tampilan web (frontend) pada `src/index.html`.
+
 Batasan program ada di [`docs/batasan-masalah.md`](docs/batasan-masalah.md).
 
 ## Cara Menjalankan Program
@@ -69,6 +71,10 @@ Perintah lain:
 | `npm run typecheck` | Memeriksa kesalahan tipe TypeScript |
 | `NO_COLOR=1 npm start` | Menjalankan program tanpa warna (jika terminal tidak mendukung warna) |
 
+### Menjalankan tampilan web (frontend)
+
+[ISI: cara membuka frontend, sesuai penjelasan anggota yang membuatnya.]
+
 ## Struktur Proyek
 
 ```
@@ -78,7 +84,8 @@ kasir-xia-dimsum/
 │   ├── menu.ts       # data menu dan harga dari banner
 │   ├── kasir.ts      # logika: validasi, keranjang, total, catat transaksi, rekap
 │   ├── tampilan.ts   # tampilan terminal: menu, struk, laporan
-│   └── main.ts       # program utama (alur input dan perulangan)
+│   ├── main.ts       # program utama (alur input dan perulangan)
+│   └── index.html    # tampilan web (frontend)
 ├── tests/
 │   ├── kasir.test.ts # pengujian function
 │   └── cli.test.ts   # pengujian alur program
