@@ -1,11 +1,6 @@
 # Dokumentasi Pengujian
 
-Program kasir Xia Dimsum diuji dengan dua cara:
-
-1. **Unit test** (`tests/kasir.test.ts`): menguji tiap function logika secara terpisah.
-2. **Uji alur program** (`tests/cli.test.ts`): menjalankan program sungguhan, mengetik input otomatis, lalu memeriksa keluarannya.
-
-Cara menjalankan semua pengujian:
+Cara menjalankan pengujian:
 
 ```bash
 npm test
@@ -99,8 +94,3 @@ Input yang diketik: pelanggan 1 membeli 3 Dimsum Ori dan 1 Paket Mentai (bayar t
 ```
 
 Pemeriksaan manual: 3 × 10.500 + 77.000 = 108.500 (tunai); 2 × 15.000 = 30.000 (QRIS); 108.500 + 30.000 = 138.500; pcs = 3 + 16 + 2 = 21; komposisi tunai 108.500 / 138.500 = 78%.
-
-## D. Catatan
-
-- Pengujian dilakukan pada Node.js 22 dengan `tsx`. Jika kelompok menjalankan ulang di komputer sendiri dan ingin melampirkan bukti, ganti isi bagian C dengan tangkapan layar terminal masing-masing.
-- Validasi dengan mitra (pemilik Xia Dimsum) dicatat terpisah di `docs/validasi-mitra.md`.
