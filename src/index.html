@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Xia Dimsum</title>
+<style>
+    :root {
+        --bg: #f8f5f0;
+        --surface: #fffdf9;
+        --surface-alt: #f2ece2;
+        --ink: #1e1916;
+        --muted: #6e6259;
+        --accent: #8f2d22;
+        --accent-hover: #732219;
+        --accent-soft: #f7e9e6;
+        --gold: #a67c37;
+        --border: #e5ddd0;
+        --success: #246a49;
+        --success-bg: #e7f4ed;
+        --radius: 14px;
+        --shadow: 0 10px 30px rgba(30, 25, 22, 0.06);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        min-height: 100vh;
+    }
+
+    .topbar {
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 253, 249, 0.9);
+        backdrop-filter: blur(8px);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .topbar-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .brand h1 {
+        font-family: Georgia, serif;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.1;
+        color: var(--ink);
+    }
+
+    .brand p {
+        font-size: 0.85rem;
+        color: var(--muted);
+    }
+
+    .date-badge {
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--muted);
+    }
+
+    .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 28px 24px 48px;
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+
+    @media (max-width: 960px) {
+        .container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px;
+    }
+
+    .panel + .panel {
+        margin-top: 22px;
+    }
+
+    .panel-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+        font-family: Georgia, serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .panel-subtitle {
+        font-size: 0.82rem;
+        color: var(--muted);
+    }
+
+    .section-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin: 18px 0 12px;
+    }
+
+    .section-label:first-of-type {
+        margin-top: 0;
+    }
+
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 14px;
+    }
+
+    .menu-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        background: var(--surface);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-2px);
+    }
+
+    .menu-name {
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--ink);
+        margin-bottom: 4px;
+    }
+
+    .menu-meta {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 10px;
+    }
+
+    .menu-price {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--accent);
+    }
+
+    .menu-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .qty-input {
+        width: 68px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        text-align: center;
+        background: var(--bg);
+        color: var(--ink);
+    }
+
+    .qty-input:focus {
+        outline: 2px solid var(--accent-soft);
+        border-color: var(--accent);
+    }
+
+    button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        border-radius: 9px;
+        font-weight: 600;
+        transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-add {
+        flex: 1;
+        padding: 9px 12px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.88rem;
+    }
+
+    .btn-add:hover {
+        background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+        padding: 8px 12px;
+        background: var(--surface-alt);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        font-size: 0.82rem;
+    }
+
+    .btn-secondary:hover {
+        background: var(--border);
+    }
+
+    .btn-checkout {
+        width: 100%;
+        padding: 13px 16px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.95rem;
+        margin-top: 14px;
+    }
+
+    .btn-checkout:hover:not(:disabled) {
+        background: var(--accent-hover);
+    }
+
+    .btn-checkout:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    .cart-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+    }
+
+    .cart-item-title {
+        font-weight: 600;
+        font-size: 0.92rem;
+    }
+
+    .cart-item-sub {
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+
+    .cart-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .cart-subtotal {
+        font-weight: 700;
+        font-size: 0.92rem;
+        white-space: nowrap;
+    }
+
+    .btn-remove {
+        background: transparent;
+        color: var(--muted);
+        padding: 4px 8px;
+        font-size: 0.85rem;
+    }
+
+    .btn-remove:hover {
+        color: var(--accent);
+        background: var(--accent-soft);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 24px 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        margin-bottom: 16px;
+    }
+
+    .payment-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .method-btn {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 0.88rem;
+    }
+
+    .method-btn.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .total-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-top: 14px;
+        margin-top: 14px;
+        border-top: 1px solid var(--border);
+    }
+
+    .total-label {
+        font-size: 0.95rem;
+        color: var(--muted);
+        font-weight: 500;
+    }
+
+    .total-amount {
+        font-family: Georgia, serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .alert {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-size: 0.85rem;
+        display: none;
+    }
+
+    .alert.error {
+        display: block;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid #e7bdb7;
+    }
+
+    .alert.success {
+        display: block;
+        background: var(--success-bg);
+        color: var(--success);
+        border: 1px solid #bde0ce;
+    }
+
+    .receipt-box {
+        margin-top: 18px;
+        padding: 16px;
+        border-radius: 10px;
+        background: #faf6ef;
+        border: 1px solid var(--border);
+        font-size: 0.85rem;
+        display: none;
+    }
+
+    .receipt-box.show {
+        display: block;
+    }
+
+    .receipt-line {
+        display: flex;
+        justify-content: space-between;
+        margin: 4px 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .stat-card {
+        padding: 14px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+    }
+
+    .stat-label {
+        font-size: 0.78rem;
+        color: var(--muted);
+    }
+
+    .stat-value {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-top: 4px;
+        color: var(--ink);
+    }
+
+    .breakdown-item {
+        margin-bottom: 12px;
+    }
+
+    .breakdown-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.84rem;
+        margin-bottom: 5px;
+    }
+
+    .bar-track {
+        height: 7px;
+        background: var(--surface-alt);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .bar-fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 999px;
+    }
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="brand">
+<h1>Xia Dimsum</h1>
+<p>Sistem Kasir &amp; Rekap Penjualan Harian</p>
+</div>
+<div class="date-badge" id="tanggalHariIni"></div>
+</div>
+</header>
+<main class="container">
+<section class="panel">
+<div class="panel-header">
+<div>
+<h2 class="panel-title">Daftar Menu</h2>
+<p class="panel-subtitle">Pilih menu satuan atau paket isi 16 pcs (maks. 100 porsi/input)</p>
+</div>
+</div>
+<div id="daftarMenu"></div>
+</section>
+<div>
+<section class="panel">
+<div class="panel-header">
+<div>
+<h2 class="panel-title">Keranjang Pelanggan</h2>
+<p class="panel-subtitle">Pesanan aktif sebelum pembayaran</p>
+</div>
+<button class="btn-secondary" id="btnKosongkan" type="button">Kosongkan</button>
+</div>
+<div id="isiKeranjang"></div>
+<div>
+<div class="stat-label">Metode Pembayaran</div>
+<div class="payment-row">
+<button type="button" class="method-btn active" data-metode="tunai">1 · Tunai</button>
+<button type="button" class="method-btn" data-metode="qris">2 · QRIS</button>
+</div>
+</div>
+<div class="total-box">
+<span class="total-label">Total Bayar</span>
+<span class="total-amount" id="totalBayar">Rp0</span>
+</div>
+<button type="button" class="btn-checkout" id="btnBayar" disabled>Catat Transaksi</button>
+<div class="alert" id="pesanStatus"></div>
+<div class="receipt-box" id="kotakStruk"></div>
+</section>
+<section class="panel">
+<div class="panel-header">
+<div>
+<h2 class="panel-title">Rekap Harian</h2>
+<p class="panel-subtitle">Akumulasi seluruh transaksi tercatat</p>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-label">Total Penjualan</div>
+<div class="stat-value" id="rekapPenjualan">Rp0</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Jumlah Transaksi</div>
+<div class="stat-value" id="rekapTransaksi">0</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Tunai / QRIS</div>
+<div class="stat-value" id="rekapMetode" style="font-size: 0.92rem;">Rp0 / Rp0</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Total Dimsum (pcs)</div>
+<div class="stat-value" id="rekapPcs">0 pcs</div>
+</div>
+</div>
+<div class="section-label">Rincian Porsi per Menu</div>
+<div id="rincianMenu"></div>
+</section>
+</div>
+</main>
+<script>
+const MAKS_JUMLAH_PER_ITEM = 100;
+const MENU = [
+{ nama: "Dimsum Ori", harga: 10500, kategori: "satuan", isi: 3 },
+{ nama: "Dimsum Mentai", harga: 13500, kategori: "satuan", isi: 3 },
+{ nama: "Dimsum Cheese", harga: 15000, kategori: "satuan", isi: 3 },
+{ nama: "Dimsum Tartar", harga: 15000, kategori: "satuan", isi: 3 },
+{ nama: "Paket Ori (isi 16)", harga: 60500, kategori: "paket", isi: 16 },
+{ nama: "Paket Mentai (isi 16)", harga: 77000, kategori: "paket", isi: 16 },
+{ nama: "Paket Cheese (isi 16)", harga: 86000, kategori: "paket", isi: 16 },
+{ nama: "Paket Mix Cheese & Mentai (isi 16)", harga: 82000, kategori: "paket", isi: 16 },
+{ nama: "Paket Mix Mentai & Ori (isi 16)", harga: 68000, kategori: "paket", isi: 16 },
+];
+let keranjang = [];
+let daftarTransaksi = [];
+let metodeTerpilih = "tunai";
+function formatRupiah(angka) {
+return "Rp" + angka.toLocaleString("id-ID");
+}
+function validasiJumlah(nilai) {
+const angka = Number(nilai);
+if (!Number.isInteger(angka) || angka < 1 || angka > MAKS_JUMLAH_PER_ITEM) {
+return null;
+}
+return angka;
+}
+function tambahKeKeranjang(item, jumlah) {
+for (const baris of keranjang) {
+if (baris.nama === item.nama) {
+baris.jumlah += jumlah;
+return;
+}
+}
+keranjang.push({ nama: item.nama, harga: item.harga, jumlah, isi: item.isi });
+}
+function hitungTotal(items) {
+let total = 0;
+for (const baris of items) {
+total += baris.harga * baris.jumlah;
+}
+return total;
+}
+function catatTransaksi(items, total, metode) {
+const transaksiBaru = {
+id: daftarTransaksi.length + 1,
+waktu: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
+items: items.map((baris) => ({ ...baris })),
+total,
+metode,
+};
+daftarTransaksi.push(transaksiBaru);
+return transaksiBaru;
+}
+function rekapHarian(transaksiList) {
+const rekap = {
+jumlahTransaksi: transaksiList.length,
+totalTunai: 0,
+totalQris: 0,
+totalPenjualan: 0,
+totalPcs: 0,
+rincianMenu: {},
+};
+for (const trx of transaksiList) {
+if (trx.metode === "tunai") {
+rekap.totalTunai += trx.total;
+} else {
+rekap.totalQris += trx.total;
+}
+rekap.totalPenjualan += trx.total;
+for (const baris of trx.items) {
+rekap.totalPcs += baris.jumlah * baris.isi;
+rekap.rincianMenu[baris.nama] = (rekap.rincianMenu[baris.nama] ?? 0) + baris.jumlah;
+}
+}
+return rekap;
+}
+function tampilkanPesan(teks, tipe) {
+const el = document.getElementById("pesanStatus");
+el.textContent = teks;
+el.className = "alert " + tipe;
+}
+function renderMenu() {
+const container = document.getElementById("daftarMenu");
+container.innerHTML = "";
+const kategoriList = [
+{ key: "satuan", judul: "Menu Satuan" },
+{ key: "paket", judul: "Paket Dimsum (Isi 16)" },
+];
+kategoriList.forEach((kat) => {
+const label = document.createElement("div");
+label.className = "section-label";
+label.textContent = kat.judul;
+container.appendChild(label);
+const grid = document.createElement("div");
+grid.className = "menu-grid";
+MENU.filter((m) => m.kategori === kat.key).forEach((item) => {
+const card = document.createElement("div");
+card.className = "menu-card";
+const info = document.createElement("div");
+info.innerHTML = `
+<div class="menu-name">${item.nama}</div>
+<div class="menu-meta">${item.kategori === "paket" ? "1 paket = 16 pcs" : "Per porsi (3 pcs)"}</div>
+<div class="menu-price">${formatRupiah(item.harga)}</div>
+`;
+const actions = document.createElement("div");
+actions.className = "menu-actions";
+const input = document.createElement("input");
+input.type = "number";
+input.min = "1";
+input.max = String(MAKS_JUMLAH_PER_ITEM);
+input.value = "1";
+input.className = "qty-input";
+input.setAttribute("aria-label", "Jumlah " + item.nama);
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "btn-add";
+btn.textContent = "+ Tambah";
+btn.addEventListener("click", () => {
+const jumlahValid = validasiJumlah(input.value);
+if (jumlahValid === null) {
+tampilkanPesan(
+`Jumlah tidak valid. Masukkan bilangan bulat 1 sampai ${MAKS_JUMLAH_PER_ITEM}.`,
+"error"
+);
+return;
+}
+tambahKeKeranjang(item, jumlahValid);
+input.value = "1";
+tampilkanPesan(`${jumlahValid}x ${item.nama} ditambahkan ke keranjang.`, "success");
+renderKeranjang();
+});
+actions.appendChild(input);
+actions.appendChild(btn);
+card.appendChild(info);
+card.appendChild(actions);
+grid.appendChild(card);
+});
+container.appendChild(grid);
+});
+}
+function renderKeranjang() {
+const container = document.getElementById("isiKeranjang");
+const btnBayar = document.getElementById("btnBayar");
+const totalEl = document.getElementById("totalBayar");
+if (keranjang.length === 0) {
+container.innerHTML = `<div class="empty-state">Keranjang masih kosong. Pilih menu di sebelah kiri.</div>`;
+btnBayar.disabled = true;
+totalEl.textContent = formatRupiah(0);
+return;
+}
+container.innerHTML = `<div class="cart-list"></div>`;
+const list = container.querySelector(".cart-list");
+keranjang.forEach((baris, idx) => {
+const row = document.createElement("div");
+row.className = "cart-item";
+row.innerHTML = `
+<div>
+<div class="cart-item-title">${baris.nama}</div>
+<div class="cart-item-sub">${baris.jumlah} x ${formatRupiah(baris.harga)} (${baris.jumlah * baris.isi} pcs)</div>
+</div>
+<div class="cart-right">
+<span class="cart-subtotal">${formatRupiah(baris.harga * baris.jumlah)}</span>
+<button type="button" class="btn-remove" aria-label="Hapus ${baris.nama}">✕</button>
+</div>
+`;
+row.querySelector(".btn-remove").addEventListener("click", () => {
+keranjang.splice(idx, 1);
+renderKeranjang();
+});
+list.appendChild(row);
+});
+btnBayar.disabled = false;
+totalEl.textContent = formatRupiah(hitungTotal(keranjang));
+}
+function renderStruk(trx) {
+const box = document.getElementById("kotakStruk");
+const lines = trx.items
+.map(
+(b) => `
+<div class="receipt-line">
+<span>${b.nama} (${b.jumlah}x)</span>
+<strong>${formatRupiah(b.harga * b.jumlah)}</strong>
+</div>`
+)
+.join("");
+box.innerHTML = `
+<div style="font-weight: 700; margin-bottom: 8px;">Struk Transaksi #${trx.id} · ${trx.waktu}</div>
+${lines}
+<hr style="border: none; border-top: 1px dashed var(--border); margin: 8px 0;" />
+<div class="receipt-line">
+<span>Metode</span>
+<strong style="text-transform: uppercase;">${trx.metode}</strong>
+</div>
+<div class="receipt-line">
+<span>Total</span>
+<strong>${formatRupiah(trx.total)}</strong>
+</div>
+`;
+box.classList.add("show");
+}
+function renderRekap() {
+const rekap = rekapHarian(daftarTransaksi);
+document.getElementById("rekapPenjualan").textContent = formatRupiah(rekap.totalPenjualan);
+document.getElementById("rekapTransaksi").textContent = String(rekap.jumlahTransaksi);
+document.getElementById("rekapMetode").textContent =
+`${formatRupiah(rekap.totalTunai)} / ${formatRupiah(rekap.totalQris)}`;
+document.getElementById("rekapPcs").textContent = `${rekap.totalPcs} pcs`;
+const rincianEl = document.getElementById("rincianMenu");
+const entri = Object.entries(rekap.rincianMenu);
+if (entri.length === 0) {
+rincianEl.innerHTML = `<div class="empty-state" style="margin-bottom: 0;">Belum ada porsi terjual hari ini.</div>`;
+return;
+}
+const maxPorsi = Math.max(...entri.map(([, jml]) => jml));
+rincianEl.innerHTML = entri
+.map(([nama, jml]) => {
+const persen = Math.round((jml / maxPorsi) * 100);
+return `
+<div class="breakdown-item">
+<div class="breakdown-top">
+<span>${nama}</span>
+<strong>${jml} porsi</strong>
+</div>
+<div class="bar-track">
+<div class="bar-fill" style="width: ${persen}%;"></div>
+</div>
+</div>
+`;
+})
+.join("");
+}
+document.querySelectorAll(".method-btn").forEach((btn) => {
+btn.addEventListener("click", () => {
+document.querySelectorAll(".method-btn").forEach((b) => b.classList.remove("active"));
+btn.classList.add("active");
+metodeTerpilih = btn.dataset.metode;
+});
+});
+document.getElementById("btnKosongkan").addEventListener("click", () => {
+keranjang = [];
+renderKeranjang();
+});
+document.getElementById("btnBayar").addEventListener("click", () => {
+if (keranjang.length === 0) return;
+const total = hitungTotal(keranjang);
+const trx = catatTransaksi(keranjang, total, metodeTerpilih);
+keranjang = [];
+renderKeranjang();
+renderStruk(trx);
+renderRekap();
+tampilkanPesan(`Transaksi #${trx.id} (${trx.metode.toUpperCase()}) berhasil dicatat.`, "success");
+});
+document.getElementById("tanggalHariIni").textContent = new Date().toLocaleDateString("id-ID", {
+day: "numeric",
+month: "long",
+year: "numeric",
+});
+renderMenu();
+renderKeranjang();
+renderRekap();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "kasir-xia-dimsum",
+  "version": "1.0.0",
+  "description": "Program kasir CLI berbasis TypeScript untuk UMKM Xia Dimsum (UAS Project Based Learning Dasar Pemrograman TRPL)",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/kasir.test.ts tests/cli.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
