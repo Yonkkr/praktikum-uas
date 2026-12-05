@@ -1,70 +1,4 @@
-# Desain Logika Solusi
-
-Dokumen ini berisi flowchart dan pseudocode program kasir Xia Dimsum. Keduanya sudah disesuaikan dengan kode di folder `src/`.
-
-## 1. Flowchart
-
-Flowchart ditulis dengan Mermaid, sehingga tampil otomatis sebagai gambar di GitHub dan di pratinjau Markdown VS Code (ekstensi "Markdown Preview Mermaid Support"). Versi gambar siap pakai untuk laporan dan slide ada di `docs/flowchart-kasir.png`.
-
-```mermaid
-flowchart TD
-    A([Mulai]) --> B[Tampilkan menu]
-    B --> C[/Input nomor menu/]
-    C --> D{Menu valid?}
-    D -- Tidak --> E[Tampilkan pesan error] --> C
-    D -- Ya --> F[/Input jumlah porsi/]
-    F --> G{Jumlah valid, 1 sampai 100?}
-    G -- Tidak --> H[Tampilkan pesan error] --> F
-    G -- Ya --> I[Tambah ke keranjang]
-    I --> J{Tambah menu lagi?}
-    J -- Ya --> B
-    J -- Tidak --> K[/Input metode bayar/]
-    K --> L{Metode valid?}
-    L -- Tidak --> M[Tampilkan pesan error] --> K
-    L -- Ya --> N[Hitung total dan catat transaksi]
-    N --> O[Cetak struk]
-    O --> P{Ada pelanggan lagi?}
-    P -- Ya --> B
-    P -- Tidak --> Q[Rekap harian dan cetak laporan]
-    Q --> R([Selesai])
-```
-
-Catatan: pertanyaan "Tambah menu lagi?" dan "Ada pelanggan lagi?" juga divalidasi (hanya menerima y/n) dan diulang jika salah. Validasi itu tidak digambar agar flowchart tetap ringkas.
-
-## 2. Struktur data
-
-| Nama | Tipe | Fungsi |
-|---|---|---|
-| `MENU` | Array of object `{ nama, harga, kategori, isi }` | Daftar 9 menu dari banner. `isi` = pcs per porsi (satuan 1, paket 16) |
-| `keranjang` | Array of object `{ nama, harga, jumlah, isi }` | Pesanan satu pelanggan yang sedang dilayani |
-| `daftarTransaksi` | Array of object `{ id, waktu, items, total, metode }` | Semua transaksi hari ini |
-| `rekap.rincianMenu` | Object (kamus) `nama menu -> jumlah porsi` | Menghitung porsi terjual per menu |
-
-Alasan pemilihan:
-
-- **Array of object** dipakai karena data menu, keranjang, dan transaksi berulang dengan atribut yang sama, dan urutannya penting (nomor menu = urutan array).
-- **Object sebagai kamus** dipakai untuk rincian per menu karena kita mencari dan menambah berdasarkan nama menu.
-- Nama, harga, dan isi disalin ke keranjang agar riwayat transaksi tidak berubah jika harga menu diubah kemudian.
-
-## 3. Pembagian function
-
-| Function | File | Tanggung jawab | Parameter | Return |
-|---|---|---|---|---|
-| `validasiNomorMenu` | `kasir.ts` | Memeriksa nomor menu | teks input, daftar menu | indeks array atau `null` |
-| `validasiJumlah` | `kasir.ts` | Memeriksa jumlah porsi | teks input | angka atau `null` |
-| `validasiMetode` | `kasir.ts` | Memeriksa metode bayar | teks input | `"tunai"`, `"qris"`, atau `null` |
-| `validasiYaTidak` | `kasir.ts` | Memeriksa jawaban y/n | teks input | `true`, `false`, atau `null` |
-| `tambahKeKeranjang` | `kasir.ts` | Menambah item, menggabungkan menu yang sama | keranjang, menu, jumlah | tidak ada |
-| `hitungTotal` | `kasir.ts` | Menghitung total transaksi | keranjang | total (angka) |
-| `catatTransaksi` | `kasir.ts` | Menyimpan transaksi | daftar transaksi, keranjang, total, metode | transaksi baru |
-| `rekapHarian` | `kasir.ts` | Merekap penjualan hari ini | daftar transaksi | objek rekap |
-| `formatRupiah` | `tampilan.ts` | Mengubah angka ke format Rp | angka | teks |
-| `tampilkanMenu`, `tampilkanKeranjang`, `cetakStruk`, `cetakRekap` | `tampilan.ts` | Mencetak tampilan ke terminal | data yang ditampilkan | tidak ada |
-| `main` | `main.ts` | Mengatur alur program | tidak ada | tidak ada |
-
-Logika (`kasir.ts`) sengaja dipisah dari tampilan (`tampilan.ts`) dan alur input (`main.ts`) agar logika bisa diuji sendiri tanpa mengetik di terminal.
-
-## 4. Pseudocode
+## Pseudocode
 
 ```
 KAMUS
@@ -159,5 +93,3 @@ PROGRAM utama
 
   cetakRekap(rekapHarian(daftarTransaksi))
 ```
-
-Penanganan khusus: jika input terminal berakhir di tengah jalan (misalnya Ctrl+D), program berhenti dengan rapi. Transaksi yang belum dibayar tidak dicatat, dan rekap dari transaksi yang sudah dibayar tetap ditampilkan.
