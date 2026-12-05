@@ -1,6 +1,6 @@
 # Penjelasan Kode dan Pertanggungjawaban Function
 
-Dokumen ini menjelaskan fungsi setiap file dan setiap function pada program kasir Xia Dimsum, beserta alasan desainnya. Gunakan sebagai bahan belajar dan untuk menjawab pertanyaan saat UAS.
+Dokumen ini menjelaskan fungsi setiap file dan setiap function pada program kasir Xia Dimsum, beserta alasan desainnya.
 
 ## 1. Gambaran umum
 
@@ -9,10 +9,11 @@ main.ts  ->  mengatur alur dan membaca input keyboard
    |-- kasir.ts    -> logika: validasi, keranjang, total, transaksi, rekap
    |-- tampilan.ts -> mencetak tampilan ke terminal
    |-- menu.ts     -> data menu dan harga
-   '-- types.ts    -> bentuk (tipe) semua data
+   |-- types.ts    -> bentuk (tipe) semua data
+   '-- index.html  -> tampilan web
 ```
 
-Prinsip yang dipakai: **satu function, satu tugas**, dan **logika dipisah dari tampilan**. Dengan begitu, perhitungan bisa diuji tanpa mengetik di terminal (lihat `tests/`), dan mengubah desain tampilan tidak bisa merusak perhitungan.
+Prinsip yang dipakai: **satu function, satu tugas**, dan **logika dipisah dari tampilan**.
 
 ## 2. Fungsi tiap file
 
@@ -23,7 +24,7 @@ Prinsip yang dipakai: **satu function, satu tugas**, dan **logika dipisah dari t
 | `src/kasir.ts` | Logika inti | 4 function validasi, `tambahKeKeranjang`, `hitungTotal`, `catatTransaksi`, `rekapHarian` |
 | `src/tampilan.ts` | Tampilan terminal | Pewarna, pembentuk kotak, `tampilkanBanner`, `tampilkanMenu`, `tampilkanKeranjang`, `cetakStruk`, `cetakRekap`, `formatRupiah` |
 | `src/main.ts` | Program utama | `main`, `tanya`, `tanyaSampaiValid` |
-| `src/index.html` | Tampilan web (frontend) kasir | Dibuat oleh anggota kelompok sebagai antarmuka tambahan |
+| `src/index.html` | Membuat tampilan web (frontend) kasir | Tampilan website kasir |
 
 ## 3. Function di `kasir.ts` (logika inti)
 
@@ -37,8 +38,6 @@ Prinsip yang dipakai: **satu function, satu tugas**, dan **logika dipisah dari t
 | `hitungTotal` | Menghitung total harga | keranjang | angka | Perulangan `for...of` menjumlahkan `harga x jumlah` |
 | `catatTransaksi` | Menyimpan transaksi | daftar transaksi, keranjang, total, metode | transaksi baru | Keranjang disalin agar riwayat tidak berubah jika keranjang diubah kemudian |
 | `rekapHarian` | Membuat bahan laporan harian | daftar transaksi | objek rekap | Perulangan bersarang: luar menelusuri transaksi, dalam menelusuri isi transaksi. 1 paket dihitung 16 pcs |
-
-**Pola validasi.** Keempat function validasi memakai pola yang sama: menerima teks mentah, mengembalikan nilai bersih jika benar, dan `null` jika salah. Pemanggil cukup memeriksa `null` untuk memutuskan apakah pertanyaan diulang.
 
 ## 4. Function di `tampilan.ts`
 
@@ -80,7 +79,7 @@ Semua function di file ini hanya **mencetak**. Tidak ada yang mengubah data tran
 | Generic | `tanyaSampaiValid<T>` | `main.ts` |
 | async dan await | `await tanya(...)` | `main.ts` |
 
-## 7. Contoh jejak eksekusi
+## 7. Contoh eksekusi
 
 Input: `1`, `3`, `y`, `6`, `1`, `n`, `1`.
 
@@ -95,14 +94,3 @@ Input: `1`, `3`, `y`, `6`, `1`, `n`, `1`.
 | Bayar `1` | `validasiMetode("1")` mengembalikan `"tunai"` |
 | Total | `hitungTotal` = 3 x 10.500 + 77.000 = **108.500** |
 | Catat | `catatTransaksi` menyimpan transaksi #1 dan struk dicetak |
-
-## 8. Cara mengubah program (latihan)
-
-| Ingin | Ubah di |
-|---|---|
-| Menambah menu atau mengubah harga | `menu.ts` (array `MENU`) |
-| Mengubah batas jumlah porsi | `menu.ts` (`MAKS_JUMLAH_PER_ITEM`) |
-| Menambah metode bayar baru | `types.ts` (`MetodeBayar`), `kasir.ts` (`validasiMetode`, dan cabang `else` di `rekapHarian`) |
-| Mengubah tampilan atau warna | `tampilan.ts` |
-| Menambah uang kembalian | function baru `hitungKembalian(total, uangDiterima)` di `kasir.ts`, dipanggil di `main.ts` |
-| Mematikan warna | jalankan dengan `NO_COLOR=1 npm start` |
