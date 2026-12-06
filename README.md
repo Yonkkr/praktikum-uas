@@ -91,56 +91,12 @@ http://localhost:5500/src/index.html
 
 Untuk menghentikan server, tekan `Ctrl + C` di terminal. Perintah `py` untuk Windows; di macOS atau Linux gunakan `python3 -m http.server 5500`.
 
-## Struktur Proyek
-
-```
-kasir-xia-dimsum/
-├── src/
-│   ├── types.ts      # tipe data (MenuItem, ItemKeranjang, Transaksi, RekapHarian)
-│   ├── menu.ts       # data menu dan harga dari banner
-│   ├── kasir.ts      # logika: validasi, keranjang, total, catat transaksi, rekap
-│   ├── tampilan.ts   # tampilan terminal: menu, struk, laporan
-│   ├── main.ts       # program utama (alur input dan perulangan)
-│   └── index.html    # tampilan web (frontend)
-├── tests/
-│   ├── kasir.test.ts # pengujian function
-│   └── cli.test.ts   # pengujian alur program
-└── docs/
-    ├── batasan-masalah.md
-    ├── penjelasan-kode.md      # fungsi tiap file dan function, alasan desain
-    ├── desain-logika.md        # flowchart dan pseudocode
-    ├── flowchart-kasir.png     # gambar flowchart untuk laporan dan slide
-    ├── pengujian.md            # test case dan hasilnya
-    ├── validasi-mitra.md       # formulir validasi ke mitra
-    ├── panduan-git.md
-    └── persiapan-presentasi.md
-```
-
-## Konsep TypeScript yang Diterapkan
-
-| Konsep | Contoh di kode |
-|---|---|
-| Variabel dan tipe data | `const total: number`, `interface MenuItem` |
-| Operator dan ekspresi | `baris.harga * baris.jumlah`, `nomor - 1` |
-| Seleksi kondisi | `if`, `else` pada validasi dan rekap tunai/QRIS |
-| Perulangan | `for` pada hitung total, `while` pada alur pelanggan dan menu |
-| Array dan Object | `MENU` (array of object), `rincianMenu` (object sebagai kamus) |
-| Function dengan parameter dan return | `hitungTotal(keranjang): number`, `validasiJumlah(input): number \| null` |
-| Union type | `type MetodeBayar = "tunai" \| "qris"` |
-
-## Desain Logika, Pengujian, dan Validasi
-
-- Penjelasan setiap function: [`docs/penjelasan-kode.md`](docs/penjelasan-kode.md)
-- Flowchart dan pseudocode: [`docs/desain-logika.md`](docs/desain-logika.md)
-- Test case dan hasil: [`docs/pengujian.md`](docs/pengujian.md)
-- Validasi ke mitra: [`docs/validasi-mitra.md`](docs/validasi-mitra.md)
-
 ## Kontribusi Anggota
 
 Kontribusi tiap anggota dapat dilihat pada riwayat commit (`git shortlog -sn`). Isi tabel berikut sesuai pembagian kelompok:
 
 | Anggota | Bagian yang dikerjakan |
 |---|---|
-| Ginanjar Budi Bayu Santoso | |
-| Mohammad Davino Revikasyahmulya P | |
-| Muhammad Fatih Al Hafizhi | |
+| Ginanjar Budi Bayu Santoso | Membantu membuat kode typescript dan membantu persiapan persentasi serta wawancara |
+| Mohammad Davino Revikasyahmulya P | Membantu membuat kode typescript dan front end serta penyusunan laporan |
+| Muhammad Fatih Al Hafizhi | Membantu membuat kode typescript dan penyusunan laporan |
